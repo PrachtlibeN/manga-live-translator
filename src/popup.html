@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manga Live Translator</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">文</div>
+        <div>
+          <h1>Manga Live Translator <span style="font-size:10px;font-weight:600;color:#a5b4fc;background:rgba(99,102,241,0.18);padding:1px 5px;border-radius:999px;vertical-align:middle">v1.3</span></h1>
+          <p class="subtitle">Dịch truyện trực tiếp sang tiếng Việt</p>
+        </div>
+      </div>
+      <button id="siteToggleBtn" class="site-pill" title="Bật/tắt trên trang web hiện tại">
+        <span class="dot"></span>
+        <span id="siteToggleText">Bật</span>
+      </button>
+    </header>
+
+    <section class="quick-actions">
+      <button id="translateNowBtn" class="btn btn-primary">Dịch trang này</button>
+      <button id="toggleOverlayBtn" class="btn btn-secondary">Ẩn/Hiện chữ dịch</button>
+    </section>
+
+    <section class="card">
+      <div class="field-header">
+        <label for="apiKeyInput">Gemini API Key</label>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="link">Lấy key miễn phí ↗</a>
+      </div>
+      <div class="input-row">
+        <input id="apiKeyInput" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+        <button id="toggleKeyBtn" class="icon-btn" title="Hiện/ẩn key" type="button">👁</button>
+        <button id="testKeyBtn" class="btn btn-sm" type="button">Kiểm tra</button>
+      </div>
+      <div id="testResult" class="status-msg" hidden></div>
+    </section>
+
+    <section class="card stack">
+      <div class="field">
+        <div class="field-header" style="margin-bottom:0">
+          <label for="modelSelect">Model AI</label>
+          <button id="refreshModelsBtn" class="btn-link" type="button" title="Tải danh sách model thật từ API key của bạn">↻ Tải từ key</button>
+        </div>
+        <select id="modelSelect"></select>
+      </div>
+
+      <div class="field" id="customModelField" hidden>
+        <label for="customModelInput">Tên model tùy chỉnh</label>
+        <input id="customModelInput" type="text" placeholder="vd: gemini-flash-latest" spellcheck="false" />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="sourceLangSelect">Ngôn ngữ gốc</label>
+          <select id="sourceLangSelect">
+            <option value="auto">Tự động (Nhật/Hàn/Anh)</option>
+            <option value="ja">Tiếng Nhật (Manga)</option>
+            <option value="ko">Tiếng Hàn (Webtoon)</option>
+            <option value="en">Tiếng Anh (Comics)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="styleSelect">Văn phong dịch</label>
+          <select id="styleSelect">
+            <option value="natural">Tự nhiên (khuyên dùng)</option>
+            <option value="concise">Ngắn gọn (dễ vừa khung)</option>
+            <option value="faithful">Sát nghĩa gốc</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card stack-sm">
+      <label class="switch-row">
+        <span>Tự động dịch khi cuộn ảnh</span>
+        <input id="autoTranslateCheck" type="checkbox" />
+      </label>
+      <label class="switch-row">
+        <span>Dịch cả hiệu ứng âm thanh (SFX)</span>
+        <input id="includeSfxCheck" type="checkbox" />
+      </label>
+      <label class="switch-row">
+        <span>Chế độ nhanh (tắt thinking trên Flash)</span>
+        <input id="fastModeCheck" type="checkbox" />
+      </label>
+      <label class="switch-row">
+        <span>Hiện thanh điều khiển nổi trên trang</span>
+        <input id="showFloatingBarCheck" type="checkbox" />
+      </label>
+      <label class="switch-row">
+        <span>Rê chuột vào thoại để xem bản gốc</span>
+        <input id="hoverOriginalCheck" type="checkbox" />
+      </label>
+    </section>
+
+    <section class="card stack-sm">
+      <div class="slider-row">
+        <div class="slider-label">
+          <span>Độ mờ nền che chữ gốc</span>
+          <strong id="opacityVal">96%</strong>
+        </div>
+        <input id="opacityRange" type="range" min="45" max="100" step="1" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-label">
+          <span>Tỉ lệ cỡ chữ tiếng Việt</span>
+          <strong id="fontScaleVal">100%</strong>
+        </div>
+        <input id="fontScaleRange" type="range" min="75" max="140" step="5" />
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="shortcuts">
+        <kbd>Alt+T</kbd> Dịch · <kbd>Alt+A</kbd> Tự động · <kbd>Alt+H</kbd> Ẩn/hiện
+      </div>
+      <div class="footer-actions">
+        <span id="cacheInfo" class="muted">Cache: 0 ảnh</span>
+        <button id="clearCacheBtn" class="btn-link" type="button">Xóa cache</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
