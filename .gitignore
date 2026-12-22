@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+.env
+.env.*
+node_modules/
+dist/
+*.zip
+*.crx
+*.pem
